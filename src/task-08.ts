@@ -1,0 +1,25 @@
+enum Role {
+  Admin,
+  User,
+  Guest,
+}
+
+function getPermissions(role: Role): string[] {
+  switch (role) {
+    case Role.Admin: {
+      return ['create', 'read', 'update', 'delete'];
+    }
+    case Role.User: {
+      return ['read', 'update'];
+    }
+    case Role.Guest: {
+      return ['read'];
+    }
+    default:
+      return [];
+  }
+}
+
+console.log('task-08 -', getPermissions(Role.Admin));
+console.log('task-08 -', getPermissions(Role.User));
+console.log('task-08 -', getPermissions(Role.Guest));
